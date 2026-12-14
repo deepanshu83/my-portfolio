@@ -1,209 +1,207 @@
-import { ArrowRight, Github, Linkedin, Briefcase, BookOpen, Check } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 import { AgencySection } from '@/components/AgencySection';
 import { Footer } from '@/components/Footer';
+import { Hero } from '@/components/Hero';
 import { Navbar } from '@/components/Navbar';
 import { ProjectCard } from '@/components/ProjectCard';
+import { Reveal } from '@/components/Reveal';
 import { SectionHeading } from '@/components/SectionHeading';
 import { SkillCard } from '@/components/SkillCard';
-import { navLinks, projects, skills, socialLinks, education, experience, softSkills, contactInfo } from '@/lib/content';
+import { agency, contactInfo, education, experience, projects, skills, socialLinks, softSkills } from '@/lib/content';
+
+const stack = ['Next.js', 'React', 'TypeScript', 'Node.js', 'FastAPI', 'Python', 'Scikit-learn', 'PostgreSQL', 'React Native', 'Tailwind', 'LangChain', 'Docker', 'Power BI', 'SEO'];
+
+// bento spans for the 7 skill groups
+const skillSpans = ['md:col-span-2', '', '', 'md:col-span-2', '', '', ''];
 
 export default function Home() {
   return (
-    <main className="min-h-screen text-slate-100">
+    <main className="min-h-screen text-cream">
       <Navbar />
-      <div className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8">
-        <section id="hero" className="overflow-hidden rounded-[2rem] border border-transparent bg-[rgba(6,182,212,0.03)] p-8 md:p-12">
-          <div>
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm uppercase tracking-[0.35em] text-slate-400">Hi, I’m Deepanshu.</p>
-              <a href="#agency" className="inline-flex items-center gap-2 rounded-full border border-sand/30 bg-sand/10 px-3 py-1 text-xs font-medium text-sand-light hover:border-sand/60">
-                <span className="h-1.5 w-1.5 rounded-full bg-rust" /> Founder @ ONLINEAJAO · 10+ clients
-              </a>
-            </div>
-            <h1 className="mt-5 text-5xl font-extrabold tracking-tight text-slate-100 sm:text-6xl">
-              Building modern products —
-              <span className="ml-3 bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">growing every step</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
-              Student developer focused on clean, professional interfaces and reliable full stack solutions. I craft responsive experiences that scale with thoughtful architecture and continual learning.
-            </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-card hover:opacity-95"
-              >
-                Download Resume
-                <ArrowRight className="ml-3 h-5 w-5" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-slate-700 px-5 py-3 text-sm text-slate-100 transition hover:border-slate-500 hover:text-white"
-              >
-                Contact Me
-              </a>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Hero />
+      </div>
 
-            </div>
+      {/* tech marquee */}
+      <div className="relative -rotate-1 border-y border-white/[0.06] bg-ink-800/60 py-5 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+        <div className="marquee-slow flex w-max items-center gap-10">
+          {[...stack, ...stack].map((s, i) => (
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap text-2xl font-semibold tracking-tight text-stone-500 sm:text-3xl">
+              {i % 3 === 1 ? <span className="font-serif font-normal italic text-sand">{s}</span> : s}
+              <span className="text-rust">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
-              <div className="inline-flex items-center gap-3 rounded-full bg-[rgba(255,255,255,0.02)] px-4 py-2 text-slate-200">
-                <strong className="text-primary/90">Growth</strong>
-                <span className="text-slate-400">— continuous learning & production-ready code</span>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* ABOUT */}
+        <section id="about" className="pt-32">
+          <SectionHeading index="01" label="About" title="Code, craft &" accent="curiosity." />
+          <div className="grid gap-4 md:grid-cols-3">
+            <Reveal className="md:col-span-2">
+              <div className="h-full rounded-3xl border border-white/[0.07] bg-ink-800/80 p-8 sm:p-10">
+                <p className="text-2xl leading-relaxed tracking-tight text-cream sm:text-3xl sm:leading-snug">
+                  Computer Science undergrad building <span className="font-serif italic text-sand">end-to-end products</span> across
+                  full stack, machine learning and data analytics.
+                </p>
+                <p className="mt-6 leading-8 text-stone-400">
+                  I&apos;ve built and deployed production apps with React, Next.js, Node.js, FastAPI, Python, Scikit-learn, PostgreSQL and Power BI —
+                  REST APIs, AI-powered web apps, responsive interfaces and cloud deployments. Right now I&apos;m going deeper into DSA, system
+                  design, Linux internals and bootloader development.
+                </p>
               </div>
-              <div className="ml-auto flex gap-3">
-                <a href="https://github.com/deepanshu83?utm_source=chatgpt.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[rgba(255,255,255,0.02)] px-4 py-2 text-sm text-slate-200">
-                  <Github className="h-4 w-4" /> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/deepanshujangid83/?utm_source=chatgpt.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[rgba(255,255,255,0.02)] px-4 py-2 text-sm text-slate-200">
-                  <Linkedin className="h-4 w-4" /> LinkedIn
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="mt-20">
-          <SectionHeading title="About" subtitle="Who I am" />
-          <div className="grid gap-8 xl:grid-cols-[1.2fr_0.8fr]">
-            <div className="space-y-6 rounded-[2rem] border border-slate-800/90 bg-slate-950/80 p-8 shadow-soft">
-              <p className="text-base leading-8 text-slate-300">
-                Computer Science undergraduate with hands-on experience building end-to-end software products across Full Stack Development, Machine Learning, and Data Analytics.
-              </p>
-              <p className="text-base leading-8 text-slate-300">
-                Built and deployed production-ready applications using React.js, Next.js, Node.js, FastAPI, Python, Scikit-learn, SQL, PostgreSQL and Power BI.
-              </p>
-              <p className="text-base leading-8 text-slate-300">
-                Experienced in building REST APIs, AI-powered web applications, responsive user interfaces, and cloud deployments.
-              </p>
-              <p className="text-base leading-8 text-slate-300">
-                Currently learning Data Structures & Algorithms, System Design, Linux Internals and Bootloader Development while continuously building production-ready software.
-              </p>
-
-            </div>
-            <div className="rounded-[2rem] border border-slate-800/90 bg-slate-900/80 p-8 text-slate-300 shadow-soft">
-              <p className="text-sm uppercase tracking-[0.3em] text-slate-500">Current focus</p>
-              <ul className="mt-6 space-y-4 text-sm leading-7">
-                <li>Full stack application development with Next.js and Node.js.</li>
-                <li>Modern UI interactions, clean layouts, and subtle motion.</li>
-                <li>Strengthening Data Structures & Algorithms fundamentals.</li>
-                <li>Exploring AI/ML concepts and practical applications.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <AgencySection />
-
-        <section id="education" className="mt-20">
-          <SectionHeading title="Education" subtitle="Learning & Growth" />
-          <div className="space-y-5">
-            {education.map((edu) => (
-              <div key={edu.school} className="rounded-2xl border border-transparent bg-[rgba(12,26,46,0.6)] p-6 shadow-card">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-slate-100">{edu.degree}</h3>
-                    <p className="mt-1 text-sm text-slate-400">{edu.school}</p>
-                    <p className="mt-2 text-sm text-slate-400">{edu.duration}</p>
-                  </div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent">
-                    <BookOpen className="h-5 w-5 text-white" />
-                  </div>
-                </div>
-                <p className="mt-4 text-sm leading-6 text-slate-300">{edu.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="skills" className="mt-20">
-          <SectionHeading title="Skills" subtitle="What I work with" />
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {skills.map((skill) => (
-              <SkillCard key={skill.category} category={skill.category} items={skill.items} />
-            ))}
-          </div>
-        </section>
-
-        <section id="experience" className="mt-20">
-          <SectionHeading title="Experience" subtitle="What I've done" />
-          <div className="space-y-5">
-            {experience.map((exp, idx) => (
-              <div key={idx} className="rounded-2xl border border-transparent bg-[rgba(12,26,46,0.6)] p-6 shadow-card">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-slate-100">{exp.title}</h3>
-                    <p className="mt-1 text-sm text-slate-400">{exp.company} • {exp.duration}</p>
-                  </div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent">
-                    <Briefcase className="h-5 w-5 text-white" />
-                  </div>
-                </div>
-                <ul className="mt-4 space-y-2">
-                  {exp.highlights.map((highlight, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-slate-300">
-                      <Check className="h-4 w-4 flex-shrink-0 text-primary/80 mt-0.5" />
-                      <span>{highlight}</span>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="flex h-full flex-col rounded-3xl border border-white/[0.07] bg-gradient-to-b from-sand/[0.1] to-ink-800/80 p-8">
+                <p className="eyebrow">Current focus</p>
+                <ul className="mt-6 space-y-4 text-sm text-stone-300">
+                  {['Full stack apps with Next.js & Node', 'Motion-rich, clean interfaces', 'DSA fundamentals', 'Applied AI / ML'].map((f, i) => (
+                    <li key={f} className="flex gap-3">
+                      <span className="font-mono text-xs text-sand">0{i + 1}</span>
+                      {f}
                     </li>
                   ))}
                 </ul>
+                <div className="mt-auto flex flex-wrap gap-2 pt-8">
+                  {softSkills.slice(0, 5).map((s) => (
+                    <span key={s} className="chip">{s}</span>
+                  ))}
+                </div>
               </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* AGENCY */}
+        <section id="agency" className="pt-32">
+          <SectionHeading index="02" label="Venture" title="My agency," accent="ONLINEAJAO." aside="A digital growth studio I founded and run — websites, apps, SEO and social for real businesses." />
+          <AgencySection />
+        </section>
+
+        {/* EXPERIENCE */}
+        <section id="experience" className="pt-32">
+          <SectionHeading index="03" label="Experience" title="Where I've" accent="worked." />
+          <div className="relative space-y-4 border-l border-white/[0.08] pl-6 sm:pl-10">
+            {experience.map((exp, idx) => (
+              <Reveal key={exp.title} delay={idx * 0.08}>
+                <div className="relative rounded-3xl border border-white/[0.07] bg-ink-800/80 p-7 transition hover:border-sand/30 sm:p-8">
+                  <span className="absolute -left-[31px] top-9 h-3 w-3 rounded-full border-2 border-ink bg-sand ring-4 ring-sand/20 sm:-left-[47px]" />
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <h3 className="text-2xl font-semibold tracking-tight text-cream">{exp.title}</h3>
+                      <p className="mt-1 text-sm text-stone-400">{exp.company}</p>
+                    </div>
+                    <span className="w-fit rounded-full border border-sand/25 bg-sand/[0.08] px-3 py-1 font-mono text-[11px] text-sand-light">{exp.duration}</span>
+                  </div>
+                  <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {exp.highlights.map((h) => (
+                      <li key={h} className="flex gap-3 text-sm leading-6 text-stone-300">
+                        <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-rust" />
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             ))}
           </div>
         </section>
 
-        <section id="projects" className="mt-20">
-          <SectionHeading title="Featured Projects" subtitle="Recent work" />
-          <div className="grid gap-5 xl:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project.title} title={project.title} description={project.description} tech={project.tech} github={project.github} />
+        {/* SKILLS */}
+        <section id="skills" className="pt-32">
+          <SectionHeading index="04" label="Toolkit" title="What I" accent="work with." />
+          <div className="grid gap-4 md:grid-cols-3">
+            {skills.map((skill, i) => (
+              <Reveal key={skill.category} delay={(i % 3) * 0.06} className={skillSpans[i] ?? ''}>
+                <SkillCard index={i} category={skill.category} items={skill.items} highlight={skill.category === 'Currently Learning'} />
+              </Reveal>
             ))}
           </div>
         </section>
 
-        <section id="contact" className="mt-20 rounded-[2rem] border border-slate-800/90 bg-slate-950/80 p-8 shadow-soft">
-          <SectionHeading title="Contact" subtitle="Let’s connect" />
-          <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
-            <div className="space-y-6 text-slate-300">
-              <p className="text-base leading-8">
-                I’m open to collaboration, internships, and practical development tasks that help me keep learning. If you have a project idea or want to connect, reach out and I’ll get back soon.
-              </p>
-              <div className="space-y-3 rounded-3xl border border-slate-800/90 bg-slate-900/80 p-6">
-                <p className="text-sm uppercase tracking-[0.3em] text-slate-500">Get in touch</p>
-              <div className="space-y-3 text-sm text-slate-300">
-                <p>
-                  GitHub:{' '}
-                  <a href={socialLinks[0].href} target="_blank" rel="noreferrer" className="text-slate-100 hover:text-white">
-                    deepanshu83
-                  </a>
-                </p>
-                <p>
-                  LinkedIn:{' '}
-                  <a href={socialLinks[1].href} target="_blank" rel="noreferrer" className="text-slate-100 hover:text-white">
-                    Deepanshu Jangid
-                  </a>
-                </p>
-                <p>Email: deepanshu.jangid.83@gmail.com</p>
-              </div>
+        {/* PROJECTS */}
+        <section id="projects" className="pt-32">
+          <SectionHeading index="05" label="Selected work" title="Things I've" accent="built." aside="From ML models to bootloaders — a mix of shipped products and deep-dive experiments." />
+          <div>
+            {projects.map((project, i) => (
+              <ProjectCard key={project.title} index={i} title={project.title} description={project.description} tech={project.tech} github={project.github} />
+            ))}
+          </div>
+        </section>
 
+        {/* EDUCATION */}
+        <section id="education" className="pt-32">
+          <SectionHeading index="06" label="Education" title="Always" accent="learning." />
+          {education.map((edu) => (
+            <Reveal key={edu.school}>
+              <div className="flex flex-col gap-6 rounded-3xl border border-white/[0.07] bg-ink-800/80 p-8 sm:flex-row sm:items-center">
+                <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sand to-rust">
+                  <GraduationCap className="h-7 w-7 text-ink" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-semibold tracking-tight text-cream">{edu.degree}</h3>
+                  <p className="mt-1 text-stone-400">{edu.school}</p>
+                  <p className="mt-3 text-sm text-stone-500">{edu.description}</p>
+                </div>
+                <span className="w-fit rounded-full border border-white/10 px-4 py-1.5 font-mono text-xs text-stone-300">{edu.duration}</span>
               </div>
-            </div>
-            <div className="flex items-center justify-center rounded-[1.75rem] border border-slate-800/90 bg-slate-900/80 p-8">
-              <div className="space-y-4 text-center">
-                <p className="text-sm uppercase tracking-[0.3em] text-slate-500">Want to connect?</p>
-                <p className="text-lg font-medium text-slate-100">Send a message, request a resume, or say hello.</p>
+            </Reveal>
+          ))}
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="pt-32">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-white/[0.08] bg-ink-800 p-8 sm:p-14">
+              <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-rust/30 blur-[120px]" />
+              <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-sand/20 blur-[120px]" />
+              <div aria-hidden className="agency-grid pointer-events-none absolute inset-0 opacity-50" />
+
+              <div className="relative">
+                <p className="eyebrow">(07) Contact</p>
+                <h2 className="mt-6 text-5xl font-semibold leading-[0.95] tracking-[-0.03em] text-cream sm:text-7xl md:text-8xl">
+                  Let&apos;s build
+                  <br />
+                  something <span className="font-serif font-normal italic text-sand">remarkable.</span>
+                </h2>
+                <p className="mt-8 max-w-xl text-lg leading-8 text-stone-400">
+                  Open to internships, freelance builds and collaborations. Need a website, app or growth for your business? Let&apos;s talk.
+                </p>
+
                 <a
-                  href="mailto:deepanshu.jangid.83@gmail.com"
-                  className="inline-flex items-center justify-center rounded-full bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                  href={`mailto:${contactInfo.email}`}
+                  className="link-underline mt-10 inline-block break-all text-2xl font-medium tracking-tight text-cream hover:text-sand-light sm:text-4xl"
                 >
-                  Contact Me
+                  {contactInfo.email}
                 </a>
 
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <a href={`mailto:${contactInfo.email}`} className="group inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-semibold text-ink shadow-glow hover:bg-sand-light">
+                    <Mail className="h-4 w-4" /> Send an email
+                  </a>
+                  <a href={agency.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-cream hover:border-sand/60">
+                    <MessageCircle className="h-4 w-4" /> WhatsApp
+                  </a>
+                  {socialLinks.slice(0, 2).map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-cream hover:border-sand/60">
+                      {s.label} <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  ))}
+                </div>
+
+                <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/[0.07] pt-8 text-sm text-stone-400">
+                  <span className="inline-flex items-center gap-2"><Phone className="h-4 w-4 text-sand" /> {contactInfo.phone}</span>
+                  <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-sand" /> {contactInfo.location}</span>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </div>
+
       <Footer />
     </main>
   );

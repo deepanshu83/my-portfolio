@@ -3,31 +3,25 @@ import type { Config } from 'tailwindcss';
 const config: Config = {
   content: ['./app/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    container: {
-      center: true,
-      padding: '1rem',
-      screens: {
-        '2xl': '1400px',
-      },
-    },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'ui-serif', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+      },
       colors: {
-        surface: '#07122a',
-        panel: '#0c1a2e',
-        border: '#233145',
-        primary: {
-          DEFAULT: '#06b6d4',
-          500: '#06b6d4',
-          400: '#34d3e6',
-        },
-        accent: '#60a5fa',
-        muted: '#94a3b8',
-        sand: { DEFAULT: '#c2a577', light: '#e2cfa8' },
-        rust: '#b8401a',
+        ink: { DEFAULT: '#0a0806', 800: '#110d0a', 700: '#17120e', 600: '#211a14' },
+        cream: '#f4ede4',
+        sand: { DEFAULT: '#c2a577', light: '#e2cfa8', dark: '#8f7650' },
+        rust: { DEFAULT: '#b8401a', light: '#e0714a' },
+        // legacy aliases so older classes still look on-brand
+        primary: { DEFAULT: '#c2a577', 400: '#e2cfa8', 500: '#c2a577' },
+        accent: '#b8401a',
       },
       boxShadow: {
-        soft: '0 18px 40px rgba(3, 6, 17, 0.45)',
-        card: '0 6px 18px rgba(2,6,23,0.6)',
+        soft: '0 24px 60px -20px rgba(0,0,0,0.6)',
+        card: '0 10px 30px -12px rgba(0,0,0,0.6)',
+        glow: '0 20px 60px -15px rgba(194,165,119,0.45)',
       },
     },
   },

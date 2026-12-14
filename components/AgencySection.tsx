@@ -48,6 +48,9 @@ function Counter({ value }: { value: string }) {
       onUpdate: (v) => {
         node.textContent = `${Math.round(v)}${suffix}`;
       },
+      onComplete: () => {
+        node.textContent = `${target}${suffix}`;
+      },
     });
     return () => controls.stop();
   }, [inView, target, suffix, match]);
@@ -67,25 +70,10 @@ function spotlight(e: MouseEvent<HTMLElement>) {
 
 export function AgencySection() {
   return (
-    <section id="agency" className="relative mt-20">
+    <div className="relative">
       {/* warm ambient glows */}
       <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-sand/20 blur-[120px]" />
       <div aria-hidden className="pointer-events-none absolute -right-24 top-64 h-72 w-72 rounded-full bg-rust/25 blur-[120px]" />
-
-      {/* Section label */}
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: '-80px' }}
-        variants={fadeUp}
-        className="mb-8 flex items-center gap-3"
-      >
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rust opacity-70" />
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rust" />
-        </span>
-        <p className="text-sm uppercase tracking-[0.28em] text-sand-light">My Agency · Founder</p>
-      </motion.div>
 
       {/* Hero card */}
       <motion.div
@@ -103,14 +91,14 @@ export function AgencySection() {
               <Sparkles className="h-3.5 w-3.5" /> {agency.eyebrow}
             </span>
 
-            <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-[#fbf6f0] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
+            <h3 className="mt-6 text-4xl font-extrabold tracking-tight text-[#fbf6f0] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]">
               <span className="font-black tracking-[0.12em]">ONLINE</span>
               <span className="font-black tracking-[0.12em] text-sand">AJAO</span>
               <span className="text-rust">.</span>
               <span className="mt-3 block bg-gradient-to-r from-[#fbf6f0] via-sand-light to-sand bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
                 {agency.headline}
               </span>
-            </h2>
+            </h3>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-stone-300">{agency.summary}</p>
 
@@ -313,6 +301,6 @@ export function AgencySection() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

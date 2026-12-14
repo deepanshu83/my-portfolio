@@ -3,98 +3,92 @@
 @tailwind utilities;
 
 :root {
-  --color-bg: #060618;
-  --color-surface: #07122a;
-  --color-panel: #0c1a2e;
-  --color-muted: #94a3b8;
-  --color-text: #e6eef8;
-  --color-primary: #06b6d4; /* cyan-500 */
-  --color-accent: #60a5fa; /* sky-400 */
+  --ink: #0a0806;
+  --cream: #f4ede4;
+  --sand: #c2a577;
+  --rust: #b8401a;
   color-scheme: dark;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent), linear-gradient(180deg, #030416 0%, var(--color-bg) 100%);
-  color: var(--color-text);
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(184, 64, 26, 0.16), transparent 60%),
+    radial-gradient(800px 500px at -10% 10%, rgba(194, 165, 119, 0.12), transparent 60%),
+    var(--ink);
+  color: var(--cream);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-* {
-  box-sizing: border-box;
+/* film grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+* { box-sizing: border-box; }
 
 ::selection {
-  background: rgba(37,99,235,0.2);
-  color: var(--color-text);
+  background: rgba(194, 165, 119, 0.35);
+  color: #fff;
 }
 
-button,
-a {
-  transition: all 0.18s ease;
+*:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-section {
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: #2a2118; border-radius: 999px; border: 2px solid var(--ink); }
+::-webkit-scrollbar-thumb:hover { background: var(--sand); }
 
-@media (min-width: 768px) {
-  section {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/[0.06] bg-ink-800/80 p-6 shadow-card transition duration-300;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.3em] text-sand;
+  }
+  .chip {
+    @apply rounded-full border border-white/[0.07] bg-white/[0.03] px-3 py-1 text-xs text-stone-300;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-cream via-sand-light to-sand bg-clip-text text-transparent;
   }
 }
 
-.container {
-  max-width: 72rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+/* animated underline for links */
+.link-underline {
+  background-image: linear-gradient(var(--sand), var(--sand));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+/* outlined giant text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(194, 165, 119, 0.35);
 }
 
-.container {
-  /* keep a small max width fallback for non-tailwind container usage */
-  max-width: 78rem;
-}
-
-.accent-underline {
-  display: inline-block;
-  height: 6px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-  border-radius: 999px;
-}
-
-/* Reusable card utility to keep components consistent */
-.card {
-  @apply rounded-2xl border border-transparent bg-[rgba(12,26,46,0.6)] p-6 shadow-card transition-transform duration-200;
-}
-
-/* Button baseline */
-.btn {
-  @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold;
-}
-
-/* Focus styles for better accessibility */
-*:focus-visible {
-  outline: 2px solid rgba(99,102,241,0.12);
-  outline-offset: 3px;
-}
-
-/* Small muted helper */
-.muted {
-  color: var(--color-muted);
-}
-
-/* ---------- ONLINEAJAO agency section ---------- */
+/* ---------- conic borders ---------- */
 @property --angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -127,14 +121,17 @@ section {
   position: absolute;
   inset: 0;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.3s ease;
   background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(194,165,119,0.14), transparent 60%);
 }
 .spotlight:hover::before { opacity: 1; }
 
 .marquee { animation: marquee 28s linear infinite; }
+.marquee-slow { animation: marquee 45s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .agency-border, .agency-ring, .marquee { animation: none; }
+  .agency-border, .agency-ring, .marquee, .marquee-slow { animation: none; }
+  html { scroll-behavior: auto; }
 }
