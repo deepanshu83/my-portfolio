@@ -1,9 +1,9 @@
 export const navLinks = [
   { label: 'About', href: '#about' },
+  { label: 'Work', href: '#projects' },
   { label: 'Agency', href: '#agency' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -34,7 +34,7 @@ export const skills = [
   },
   {
     category: 'Backend',
-    items: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'MongoDB', 'Firebase', 'Supabase'],
+    items: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'MongoDB', 'PostgreSQL', 'Firebase', 'Supabase', 'Admin Panels', 'Payment Gateways', 'Auth & Security'],
   },
   {
     category: 'AI / Machine Learning',
@@ -158,6 +158,17 @@ export const education = [
 
 export const experience = [
   {
+    // TODO: once confirmed, add the exact topic/algorithm, the professor's name
+    // (with their permission) and the start month.
+    title: 'Machine Learning Research Project',
+    company: 'BITS Pilani — under faculty guidance',
+    duration: 'Ongoing',
+    highlights: [
+      'Working on a research project focused on machine learning algorithms at BITS Pilani.',
+      'Studying, implementing and evaluating ML algorithms under faculty guidance.',
+    ],
+  },
+  {
     title: 'Founder & Growth Partner',
     company: 'ONLINEAJAO — Digital Growth Studio, Jaipur',
     duration: '2026 – Present',
@@ -172,10 +183,12 @@ export const experience = [
     company: 'Remote',
     duration: 'Jan 2026 – Present',
     highlights: [
-      'Developed responsive business websites using React.js, Next.js and Tailwind CSS.',
-      'Integrated REST APIs.',
-      'Improved SEO and performance.',
-      'Managed deployments using GitHub, Render and Vercel.',
+      'Built full-stack business websites and web apps with React.js, Next.js, Node.js and Tailwind CSS.',
+      'Developed admin panels with integrated payment gateways so clients can run their business online.',
+      'Designed and managed production databases across MongoDB, PostgreSQL, Firebase and Supabase.',
+      'Handled application security, including authentication, access control and secure payment flows.',
+      'Drove technical and local SEO that lifted client sites to top rankings on Google Search and Maps.',
+      'Integrated REST APIs and managed deployments using GitHub, Render and Vercel.',
     ],
   },
 ];
