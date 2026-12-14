@@ -1,5 +1,6 @@
 export const navLinks = [
   { label: 'About', href: '#about' },
+  { label: 'Agency', href: '#agency' },
   { label: 'Education', href: '#education' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
@@ -158,6 +159,16 @@ export const education = [
 
 export const experience = [
   {
+    title: 'Founder & Growth Partner',
+    company: 'ONLINEAJAO — Digital Growth Studio, Jaipur',
+    duration: '2026 – Present',
+    highlights: [
+      'Founded and run a digital agency delivering web apps, mobile apps, SEO, Google Business Profile and social media management.',
+      'Onboarded and serve 10+ clients across healthcare, retail, interiors, architecture and F&B.',
+      'Own the full pipeline: sales, strategy, design, development, deployment and monthly reporting.',
+    ],
+  },
+  {
     title: 'Freelance Software Developer',
     company: 'Remote',
     duration: 'Jan 2026 – Present',
@@ -185,4 +196,62 @@ export const contactInfo = {
   email: 'deepanshu.jangid.83@gmail.com',
   phone: '+91-8302909191',
   location: 'Rajasthan, India',
+};
+
+
+export const agency = {
+  name: 'ONLINEAJAO',
+  url: 'https://www.onlineajao.in/',
+  logo: '/onlineajao-logo.jpg',
+  eyebrow: 'Digital growth studio · Jaipur, India',
+  headline: 'Get found, trusted and chosen — online.',
+  summary:
+    'I founded ONLINEAJAO to help local and growing businesses win online. One team handles SEO, websites, mobile apps and social media, so clients get a single partner for their whole digital growth.',
+  role: 'Founder & Growth Partner',
+  stats: [
+    { value: '10+', label: 'Clients served' },
+    { value: '4', label: 'Core services' },
+    { value: '24h', label: 'Response time' },
+    { value: '10+', label: 'Cities covered' },
+  ],
+  services: [
+    {
+      key: 'web',
+      title: 'Web & App Development',
+      description: 'Fast Next.js / React websites, booking systems, e-commerce, and Android + iOS apps with admin panels and payments.',
+      tags: ['Next.js', 'React Native', 'E-commerce', 'CMS'],
+    },
+    {
+      key: 'seo',
+      title: 'SEO & Search Ranking',
+      description: 'Technical audits, keyword strategy and local SEO to rank on Google Search and Maps — with monthly ranking reports.',
+      tags: ['Technical SEO', 'Local SEO', 'Keywords', 'Reports'],
+    },
+    {
+      key: 'gbp',
+      title: 'Google Business Profile',
+      description: 'Profile setup and optimisation, reviews strategy, posts and Maps visibility so nearby customers find you first.',
+      tags: ['Google Maps', 'Reviews', 'Local Pack'],
+    },
+    {
+      key: 'social',
+      title: 'Social Media Management',
+      description: 'Instagram, Facebook and LinkedIn content, reels, captions and Meta ad campaigns, plus a monthly insights report.',
+      tags: ['Reels', 'Content', 'Meta Ads', 'Insights'],
+    },
+  ],
+  work: [
+    { name: 'Aethel Clinic', industry: 'Healthcare & aesthetics', delivered: ['Booking app', 'Clinic website', 'Local SEO'] },
+    { name: 'The Roasted Bean Co.', industry: 'Artisan coffee & retail', delivered: ['Brand website', 'Instagram', 'Reels system'] },
+    { name: 'Studio Vayu', industry: 'Architecture & spatial design', delivered: ['Next.js site', 'Portfolio', 'Technical SEO'] },
+    { name: 'Nivaan Living', industry: 'Furniture & interiors', delivered: ['Catalog', 'Brand story', 'Search architecture'] },
+  ],
+  process: [
+    { step: '01', title: 'Free growth audit', text: 'We study your business, competitors and current online presence.' },
+    { step: '02', title: 'Strategy', text: 'A clear plan across web, search and social — tied to real goals.' },
+    { step: '03', title: 'Build & launch', text: 'Design, development, profiles and content go live, fast.' },
+    { step: '04', title: 'Grow & report', text: 'Monthly reports, rankings and continuous optimisation.' },
+  ],
+  areas: ['Jaipur', 'Jhunjhunu', 'Pilani', 'Chirawa', 'Loharu', 'Surajgarh', 'Nawalgarh', 'Mandawa', 'Khetri', 'Udaipurwati'],
+  whatsapp: 'https://wa.me/918302909191',
 };

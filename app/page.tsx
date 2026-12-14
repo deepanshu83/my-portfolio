@@ -1,5 +1,6 @@
 import { ArrowRight, Github, Linkedin, Briefcase, BookOpen, Check } from 'lucide-react';
 
+import { AgencySection } from '@/components/AgencySection';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { ProjectCard } from '@/components/ProjectCard';
@@ -14,7 +15,12 @@ export default function Home() {
       <div className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8">
         <section id="hero" className="overflow-hidden rounded-[2rem] border border-transparent bg-[rgba(6,182,212,0.03)] p-8 md:p-12">
           <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-slate-400">Hi, I’m Deepanshu.</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm uppercase tracking-[0.35em] text-slate-400">Hi, I’m Deepanshu.</p>
+              <a href="#agency" className="inline-flex items-center gap-2 rounded-full border border-sand/30 bg-sand/10 px-3 py-1 text-xs font-medium text-sand-light hover:border-sand/60">
+                <span className="h-1.5 w-1.5 rounded-full bg-rust" /> Founder @ ONLINEAJAO · 10+ clients
+              </a>
+            </div>
             <h1 className="mt-5 text-5xl font-extrabold tracking-tight text-slate-100 sm:text-6xl">
               Building modern products —
               <span className="ml-3 bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">growing every step</span>
@@ -86,6 +92,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <AgencySection />
 
         <section id="education" className="mt-20">
           <SectionHeading title="Education" subtitle="Learning & Growth" />

@@ -93,3 +93,48 @@ section {
 .muted {
   color: var(--color-muted);
 }
+
+/* ---------- ONLINEAJAO agency section ---------- */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.agency-border {
+  background: conic-gradient(from var(--angle), rgba(194,165,119,0.08), rgba(194,165,119,0.7), rgba(184,64,26,0.7), rgba(194,165,119,0.08) 40%);
+  animation: agency-spin 8s linear infinite;
+}
+
+.agency-ring {
+  background: conic-gradient(from var(--angle), #c2a577, #b8401a, #c2a577);
+  animation: agency-spin 6s linear infinite;
+}
+
+@keyframes agency-spin {
+  to { --angle: 360deg; }
+}
+
+.agency-grid {
+  background-image: linear-gradient(rgba(194,165,119,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(194,165,119,0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 30% 30%, black 20%, transparent 70%);
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(194,165,119,0.14), transparent 60%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+.marquee { animation: marquee 28s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-border, .agency-ring, .marquee { animation: none; }
+}

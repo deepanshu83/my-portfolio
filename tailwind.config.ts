@@ -22,6 +22,8 @@ const config: Config = {
         },
         accent: '#60a5fa',
         muted: '#94a3b8',
+        sand: { DEFAULT: '#c2a577', light: '#e2cfa8' },
+        rust: '#b8401a',
       },
       boxShadow: {
         soft: '0 18px 40px rgba(3, 6, 17, 0.45)',
